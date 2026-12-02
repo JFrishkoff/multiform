@@ -1,0 +1,36 @@
+# Material card: commercially pure aluminium (AA1200 class) for the Phase 0 rolling-texture reproduction.
+# One card is the single source of truth for a material; DAMASK cases copy `phase` verbatim.
+provenance:
+  purpose: Reproduce the CPFFT plane-strain-compression textures of Liu et al. (2010).
+  plastic:
+    source: >-
+      B. Liu, D. Raabe, F. Roters, P. Eisenlohr, R.A. Lebensohn, Comparison of finite element and fast
+      Fourier transform crystal plasticity solvers for texture prediction, Modelling Simul. Mater. Sci. Eng.
+      18 (2010) 085005, doi:10.1088/0965-0393/18/8/085005, Sec. 2.6 and Fig. 2.
+    from_text: "m = 0.1 (n = 10), tau_s = 90 MPa, h0 = 400 MPa, a = 2.25, q = 1 (all latent ratios 1)"
+    assumed: >-
+      xi_0 = 30 MPa read off Fig. 2 (initial effective CRSS; not stated in the text);
+      dot_gamma_0 = 1e-3 /s (not stated; texture is insensitive to it at constant rate).
+  elastic:
+    source: >-
+      DAMASK 3.1.0 examples/config/phase/mechanical/elastic/Hooke_Al.yaml at T_ref = 293.15 K
+      (Kamm and Alers 1964; Gerlich and Fisher 1969). Liu et al.'s CPFFT is rigid-viscoplastic, so
+      elasticity is a known model difference (negligible for texture at these strains).
+phase:
+  Aluminum:
+    lattice: cF
+    rho: 2700.0
+    mechanical:
+      output: [F, P, O]
+      elastic: {type: Hooke, C_11: 106.9e+9, C_12: 60.5e+9, C_44: 28.4e+9}
+      plastic:
+        type: phenopowerlaw
+        N_sl: [12]
+        dot_gamma_0_sl: [1.0e-3]
+        n_sl: [10]
+        a_sl: [2.25]
+        xi_0_sl: [30.0e+6]
+        xi_inf_sl: [90.0e+6]
+        h_0_sl-sl: [400.0e+6]
+        h_sl-sl: [1, 1, 1, 1, 1, 1, 1]
+        output: [xi_sl]

@@ -1,0 +1,13 @@
+# Light environment for CI unit tests (no solver build). The solver smoke job uses damask.yml.
+name: multiform-ci
+channels:
+  - conda-forge
+dependencies:
+  - python=3.14
+  - python-damask=3.1.0
+  - numpy
+  - scipy
+  - pyyaml
+  - h5py
+  - matplotlib
+  - pytest
