@@ -38,7 +38,7 @@ available.
 | Starting texture | Cube with scatter about RD toward Goss (figure only) | parametric Cube + Cube-RD fibre + random, fitted to their 0% Cube-RD fibre ([fit](../../materials/texture_cube_rd_liu2010.json), rms 0.28 m.r.d.) |
 | Grain arrangement | not given | random (Voronoi seeds), 3–5 seeds |
 | Constitutive law | rigid-viscoplastic, power law m = 0.1, Brown-type hardening, h0 = 400 MPa, τs = 90 MPa, a = 2.25, q = 1 | elasto-viscoplastic `phenopowerlaw`, same n = 10, h0, ξ∞, a, all latent ratios 1; ξ0 = 30 MPa read off their Fig. 2; Al cubic elasticity |
-| Loading | velocity gradient, plane strain, ε̇ along ND | L_zz prescribed, L_yy = 0, σ_xx = 0, no shear or spin, ε̇ = 10⁻³ s⁻¹, Δε ≈ 0.01 per increment |
+| Loading | velocity gradient, plane strain, ε̇ along ND | L_zz prescribed, L_yy = 0, σ_xx = 0, no shear or spin, ε̇ = 10⁻³ s⁻¹; Δε ≈ 0.01 per increment (8×8×16, Taylor) or 0.02 (16×16×32) |
 | ODF | harmonic series, 7° Gaussian smoothing | kernel estimate, K = exp(−ω²/ψ0²), ψ0 = 7°, orthorhombic sample symmetry |
 | β-fibre | skeleton line, φ2 = 45–90° | skeleton line: max of f over φ1 ∈ [25, 90]°, Φ ∈ [20, 60]° per φ2 |
 
@@ -62,8 +62,15 @@ NMAD = mean|f − f_ref| / mean f_ref. Criteria apply to the mean over seeds; se
 | T-3 | Model to experiment: fft8 β-fibre vs AA1200 (Fig. 4a) | NMAD ≤ 0.30 at 86, 95, 98% |
 | T-4 | Textbook ranking: full field beats Taylor against experiment | at 95 and 98%: NMAD(fft8) < NMAD(Taylor); Taylor maximum at φ2 ≤ 50° (Copper) with f(90°)/f_max ≤ 0.30; fft8 f(90°)/f_max ≥ 0.35 |
 | T-5 | Resolution insensitivity (Liu's finding for CPFFT) | NMAD(fft1 vs fft8) ≤ 0.15 at 86–98% |
-| T-6 | Textbook rolling texture from a random start (fft8_random, 95%) | Copper + S + Brass within 15° ≥ 40% of volume; Cube ≤ its random-texture share (2.3%) |
+| T-6 | Textbook rolling texture from a random start (fft1_random, 95%) | Copper + S + Brass within 15° ≥ 40% of volume; Cube ≤ its random-texture share (2.3%) |
 | N-1 | Numerics: every run reaches 98%; thickness at each output equals the target; plastic incompressibility | \|h/h0 − (1 − r)\| ≤ 10⁻⁶; \|det F − 1\| ≤ 5×10⁻³ |
+| N-2 | Numerics: solver and increment size do not change the texture (fft1 seed 1: polarization solver at Δε = 0.02 vs basic at Δε = 0.01) | NMAD ≤ 0.10 at 86–98% |
+
+Change log for this protocol (all before any texture result was looked at):
+- 2026-12-02 01:55: the 16×16×32 runs switched from `spectral_basic` at Δε = 0.01 to `spectral_polarization`
+  at Δε = 0.02, because the first runs needed about 100 s per increment (about 11 h per run). N-2 was added
+  to measure the effect of that change. The random-start run (T-6) moved from 16×16×32 to 8×8×16 for the
+  same reason. Nothing else changed.
 
 Why these tolerances: the code-to-code band (25%) has to absorb digitizing (about 3–5% at high
 reductions), the unknown grain arrangement and starting texture, ODF estimator differences, and the
