@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+# Simulation output lives on the Linux file system (~/runs/multiform), never in the repo.
+*.hdf5
+*.vti
+*.vtu
+*.npy
+!vv/**/*.npy
+runs/
+.claude/settings.local.json

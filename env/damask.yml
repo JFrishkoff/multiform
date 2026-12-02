@@ -1,0 +1,26 @@
+# DAMASK environment (Linux / WSL2 Ubuntu 24.04), conda-forge only.
+# Provides the Python library and everything needed to compile the grid solver;
+# DAMASK_grid itself is built from source with build_damask_grid.sh (see INSTALL.md for why).
+# Create:  conda env create -f damask.yml   (then run build_damask_grid.sh)
+# Exact solved package set: damask.lock.yml / damask.explicit-linux-64.txt
+name: damask
+channels:
+  - conda-forge
+dependencies:
+  - python-damask=3.1.0
+  - petsc=3.25.6=real_*          # DAMASK 3.1.0 CMake requires PETSc <= 3.25
+  - hdf5=2.2.0=mpi_openmpi_*
+  - fftw=3.3.11=mpi_openmpi_*
+  - openmpi=5.0.11
+  - openmpi-mpifort
+  - libfyaml=0.9.6
+  - zlib
+  - h5py
+  - cmake
+  - make
+  - pkg-config
+  - fortran-compiler
+  - c-compiler
+  - cxx-compiler
+  - pytest                       # multiform tests and DAMASK's own python/integration suites
+  - gtest                        # DAMASK C++ unit tests (scripts/regression_damask.sh)

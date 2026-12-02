@@ -1,0 +1,10 @@
+# MOOSE development environment (Linux / WSL2 Ubuntu 24.04).
+# Create:  conda env create -f moose.yml
+# Exact solved package set: moose.lock.yml / moose.explicit-linux-64.txt
+# MOOSE itself is built from source at the commit recorded in INSTALL.md.
+name: moose
+channels:
+  - https://conda.software.inl.gov/public
+  - conda-forge
+dependencies:
+  - moose-dev=2026.11.09=mpich
