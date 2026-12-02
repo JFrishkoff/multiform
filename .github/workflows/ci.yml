@@ -17,7 +17,16 @@ jobs:
       run:
         shell: bash -el {0}
     steps:
-      - uses: actions/checkout@v4
+      # The repository uses SHA-256 object IDs, which actions/checkout cannot fetch (it initialises a
+      # SHA-1 repository), so check out by hand.
+      - name: Checkout (SHA-256 repository)
+        shell: bash
+        run: &checkout |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${{ github.repository }}"
+          git fetch -q --depth=1 origin "${{ github.ref }}"
+          git checkout -q FETCH_HEAD
+          git log -1 --format='%H %s'
       - uses: mamba-org/setup-micromamba@v2
         with:
           environment-file: env/ci.yml
@@ -34,7 +43,9 @@ jobs:
       run:
         shell: bash -el {0}
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout (SHA-256 repository)
+        shell: bash
+        run: *checkout
       - uses: mamba-org/setup-micromamba@v2
         with:
           environment-file: env/damask.yml
