@@ -17,6 +17,30 @@ manifest, and pass/fail criteria that were written down before the result was lo
 | 4 | Surrogate-accelerated coupling | not started |
 | 5 | Spin and flow forming (reduced models) | not started |
 
-## Getting started
+## Layout
 
-Everything runs in WSL2 Ubuntu 24.04. Install the toolchain as described in [env/INSTALL.md](env/INSTALL.md).
+| Path | What |
+| --- | --- |
+| `src/multiform/` | Library: orientation conventions, texture analysis (kernel ODF, fibres, components), DAMASK case writer, result IO, run manifests |
+| `scripts/` | Command-line tools: write a case, run DAMASK with a manifest, analyse, regression suites |
+| `materials/` | Material cards (one YAML per material, with provenance) |
+| `tests/` | pytest; `-m solver` runs a tiny DAMASK job and needs `DAMASK_grid` on PATH |
+| `vv/phaseN/` | V&V evidence per roadmap phase |
+| `env/` | Conda environment specs, lock files, install notes |
+
+## Quick start (WSL2 Ubuntu 24.04)
+
+Install the toolchain as described in [env/INSTALL.md](env/INSTALL.md), then:
+
+```bash
+source ~/miniforge3/etc/profile.d/conda.sh && conda activate damask
+export PYTHONPATH=$PWD/src
+python -m pytest                       # unit tests + solver smoke test
+python scripts/make_case.py ~/runs/multiform/demo --kind fft --cells 8 8 16 --grains 256 \
+    --texture random --reductions 0.5
+bash scripts/run_damask.sh ~/runs/multiform/demo 2      # writes manifest.json next to the result
+python scripts/analyze_psc.py ~/runs/multiform/demo     # beta fibre, components, stress
+```
+
+Simulation output belongs on the Linux file system (`~/runs/...`), not in the repository.
+Run DAMASK with MPI ranks and `OMP_NUM_THREADS=1` (OpenMP threads were about 20 times slower here).
