@@ -36,6 +36,7 @@ dependencies:
   - cgns=4.5.2=haeb83df_0
   - cli11=2.7.2=h54a6638_1
   - cmake=4.5.1=h35f8eb4_1
+  - colorama=0.4.6=pyhd8ed1ab_1
   - conda-gcc-specs=15.3.0=h8846f6e_7
   - contourpy=1.4.0=py314h5383ef5_2
   - cuda-version=12.9=h4f385c5_3
@@ -46,6 +47,7 @@ dependencies:
   - double-conversion=3.4.0=hecca717_0
   - eigen=5.0.1=h19c2612_3
   - eigen-abi=5.0.1.80=hf414acd_3
+  - exceptiongroup=1.3.2=pyh5ded981_0
   - expat=2.11.0=hd2095e1_0
   - exprtk=0.0.3=ha770c72_1
   - fast_float=8.1.0=hb700be7_0
@@ -75,6 +77,7 @@ dependencies:
   - glslang=16.6.0=h980caa0_0
   - gmp=6.3.0=hfd2156b_3
   - graphite2=1.3.15=h54a6638_1
+  - gtest=1.18.0=h171cf75_1
   - gxx=15.3.0=hc6a0c74_7
   - gxx_impl_linux-64=15.3.0=h90d9265_7
   - h5py=3.16.0=nompi_py314h77fd174_105
@@ -83,6 +86,7 @@ dependencies:
   - hypre=3.2.0=h8e62dd2_0
   - icu=79.1=py314hb486520_0
   - idna=3.20=pyh5ded981_0
+  - iniconfig=2.3.1=pyhd8ed1ab_0
   - intel-gmmlib=22.10.2=h7148c6a_0
   - intel-media-driver=26.1.6=hecca717_0
   - jsoncpp=1.9.8=h4dbf13b_2
@@ -258,12 +262,15 @@ dependencies:
   - pip=26.2.2=pyh145f28c_2
   - pixman=0.46.4=h54a6638_3
   - pkg-config=0.29.2=h1114479_1013
+  - pluggy=1.7.0=pyh5ded981_0
   - proj=9.9.0=h3767062_1
   - propcache=0.5.4=py314hd42368d_3
   - pthread-stubs=0.4=h7cc23a3_1004
   - pugixml=1.15=h3f63f65_0
   - pulseaudio-client=17.0=hb10c1b2_4
+  - pygments=2.21.0=pyhcf101f3_0
   - pyparsing=3.3.3=pyh5ded981_0
+  - pytest=9.2.0=pyhc364b38_1
   - python=3.14.10=heae1dce_101_cp314
   - python-damask=3.1.0=py314h02e95e8_2
   - python-dateutil=4.0.0=pyh5ded981_0
@@ -291,6 +298,7 @@ dependencies:
   - tbb=2023.1.0=hfd44327_0
   - tbb-devel=2023.1.0=hfd44327_0
   - tk=8.6.13=noxft_h1df4ec4_4
+  - tomli=2.5.0=pyh5ded981_0
   - typing_extensions=4.16.0=pyhcf101f3_0
   - tzdata=2026e=h5d301ff_0
   - ucc=1.9.0=h889efda_0

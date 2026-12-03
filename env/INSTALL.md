@@ -95,6 +95,18 @@ Measured on the 16^3 example (90 s window, idle machine): serial 28 increments; 
 `OMP_NUM_THREADS=4` only 1 increment (about 20x slower than serial, unchanged by `--bind-to none` or
 `OMP_WAIT_POLICY=passive`). Cause not yet investigated; keep OMP_NUM_THREADS=1.
 
+Open MPI's UCX transport raises SIGFPE inside `MPI_Init` under WSL2 when floating-point traps are on (DAMASK
+debug/test build; `ucp_worker_iface_port_speed`). On one node it is not needed: `scripts/run_damask.sh` and
+`scripts/regression_damask.sh` set `OMPI_MCA_pml=ob1 OMPI_MCA_osc=^ucx`.
+
+## 4. Additions on 2026-12-02 (Phase 0)
+
+- `pytest` and `gtest` added to the `damask` env (`conda install --freeze-installed`, no other package changed;
+  lock files regenerated). Needed for the multiform tests and DAMASK's own unit tests.
+- GitHub CLI 2.106.0 in `~/.local/bin/gh` (official release tarball, checksum verified).
+- Regression results on this machine are recorded in `vv/phase0/regression.md`
+  (`scripts/regression_moose.sh`, `scripts/regression_damask.sh`).
+
 ## Files in this folder
 
 | File | What |

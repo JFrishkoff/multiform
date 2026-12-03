@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      # The repository uses SHA-256 object IDs, which actions/checkout cannot fetch (it initialises a
+      # SHA-1 repository), so check out by hand.
+      - name: Checkout (SHA-256 repository)
+        shell: bash
+        run: &checkout |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${{ github.repository }}"
+          git fetch -q --depth=1 origin "${{ github.ref }}"
+          git checkout -q FETCH_HEAD
+          git log -1 --format='%H %s'
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-file: env/ci.yml
+          cache-environment: true
+      - name: Unit tests (no solver)
+        run: PYTHONPATH=src python -m pytest -m "not solver"
+
+  solver-smoke:
+    # Builds DAMASK_grid 3.1.0 from source (the conda-forge binary is broken, see env/INSTALL.md)
+    # and runs the tiny 8^3 plane-strain job twice (convergence, boundary conditions, reproducibility).
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - name: Checkout (SHA-256 repository)
+        shell: bash
+        run: *checkout
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-file: env/damask.yml
+          environment-name: damask
+          cache-environment: true
+      - name: Cache DAMASK_grid build
+        id: grid-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/damask-bin
+          key: damask-grid-3.1.0-${{ hashFiles('env/damask.yml', 'env/build_damask_grid.sh') }}
+      - name: Build DAMASK_grid
+        if: steps.grid-cache.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 --branch v3.1.0 https://github.com/damask-multiphysics/DAMASK.git ~/damask-src
+          DAMASK_SRC=~/damask-src JOBS=4 bash env/build_damask_grid.sh
+          mkdir -p ~/damask-bin && cp "$(which DAMASK_grid)" ~/damask-bin/
+      - name: Solver smoke test
+        run: |
+          export PATH=~/damask-bin:$PATH
+          ulimit -s unlimited
+          PYTHONPATH=src python -m pytest -m solver -v

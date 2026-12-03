@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multiform"
+version = "0.0.1"
+description = "Multiscale deformation-processing simulator: MOOSE process scale coupled to DAMASK crystal-plasticity RVEs"
+requires-python = ">=3.11"
+dependencies = ["numpy", "scipy", "pyyaml", "h5py", "matplotlib"]
+
+[project.optional-dependencies]
+damask = ["damask==3.1.0"]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["solver: runs the DAMASK grid solver (needs DAMASK_grid on PATH)"]
