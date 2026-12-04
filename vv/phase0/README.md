@@ -71,6 +71,22 @@ Change log for this protocol (all before any texture result was looked at):
   at Δε = 0.02, because the first runs needed about 100 s per increment (about 11 h per run). N-2 was added
   to measure the effect of that change. The random-start run (T-6) moved from 16×16×32 to 8×8×16 for the
   same reason. Nothing else changed.
+- 2026-12-04, **after** the first results had been seen: the first set of full-field runs failed numerically.
+  On the fixed reference grid the iterations per increment rose steadily (16×16×32: 33 at increment 5,
+  206 at increment 55). The 8×8×16 `spectral_basic` runs aborted at 54–60% reduction. The
+  `spectral_polarization` runs diverged at about 65–70% and kept "converging" on NaN fields to the end.
+  Those results are void, apart from the Taylor runs, which reached 98% and pass N-1. Change: every
+  full-field run is now split into stages that end every 40% of thickness reduction (8 stages to 98%).
+  After each stage the deformed RVE is mapped onto a new regular grid (`damask.grid_filters.regrid`) with
+  near-cubic voxels and the same number of points. Orientation and slip resistance are carried over per
+  point (ξ binned into 16 phases, bin width < 1 MPa). Elastic stresses are not carried over. Each stage
+  is checked for finite fields and |det F̄ − 1| ≤ 5×10⁻³ before the next one starts
+  (`scripts/run_staged.py`, `src/multiform/regrid.py`). Pass criteria are unchanged.
+  Known side effect: nearest-point remapping does not keep every point. In the 8×8×16 test, 74% of the
+  old points were sampled at the first regrid, so with one point per grain some grains are lost or
+  duplicated at each regrid. That adds sampling noise to fft1, which T-5 will show. Test, 8×8×16,
+  seed 1, to 63%: iterations per increment went from 22 at the end of stage 1 back to 13–14 after the
+  regrid.
 
 Why these tolerances: the code-to-code band (25%) has to absorb digitizing (about 3–5% at high
 reductions), the unknown grain arrangement and starting texture, ODF estimator differences, and the

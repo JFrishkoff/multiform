@@ -71,6 +71,29 @@ def run_line(rundir, samples, now):
     return f'{name:24s} running  red {red} {inc:>3d}/{total:<3d} {pct:5.1f}%  ETA {fmt_dt(eta)}', {'t': now, 'inc': inc}
 
 
+def staged_line(rundir, samples, now):
+    """Staged run (scripts/run_staged.py): current stage, its progress, and an ETA for the whole run
+    (this stage's ETA plus the remaining stages at the mean wall time of the finished ones)."""
+    s = json.loads((rundir / 'staged.json').read_text())
+    n = len(s['plan'])
+    stages = sorted((p for p in rundir.glob('stage*') if (p / 'load.yaml').exists()), key=lambda p: int(p.name[5:]))
+    if s['status'] in ('done', 'failed') or not stages:
+        walls = [json.loads((p / 'manifest.json').read_text()).get('wall_s') or 0 for p in stages
+                 if (p / 'manifest.json').exists()]
+        st = s['status'] if stages else 'queued'
+        return f'{rundir.name:24s} {st:8s} stage {len(stages)}/{n}  red {s["plan"][len(stages) - 1]["r_end"] * 100 if stages else 0:5.1f}%  wall {fmt_dt(sum(walls))}', None
+    cur = stages[-1]
+    prev = samples.get(str(rundir))
+    line, sample = run_line(cur, {str(cur): prev} if prev and prev.get('stage') == cur.name else {}, now)
+    if sample:
+        sample['stage'] = cur.name
+    walls = [json.loads((p / 'manifest.json').read_text()).get('wall_s') for p in stages[:-1]]
+    eta_rest = (n - len(stages)) * (sum(walls) / len(walls)) if walls else None
+    k = len(stages)
+    return f'{rundir.name:24s} stage {k}/{n} (to {s["plan"][k - 1]["r_end"] * 100:.0f}%) | {line[25:]}' + \
+        (f' + ~{fmt_dt(eta_rest)} later stages' if eta_rest else ''), sample
+
+
 def main(roots):
     now = time.time()
     for root in roots:
@@ -81,8 +104,11 @@ def main(roots):
         samples = json.loads(sfile.read_text()) if sfile.exists() else {}
         new = {}
         print(f'# {root}')
-        for d in sorted(p for p in root.iterdir() if (p / 'load.yaml').exists()):
-            line, sample = run_line(d, samples, now)
+        for d in sorted(p for p in root.iterdir() if (p / 'load.yaml').exists() or (p / 'staged.json').exists()):
+            if (d / 'staged.json').exists():
+                line, sample = staged_line(d, samples, now)
+            else:
+                line, sample = run_line(d, samples, now)
             print(line)
             if sample:
                 # keep the older sample if it is recent, so the rate spans at least ~5 minutes
