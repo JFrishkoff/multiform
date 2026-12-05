@@ -43,7 +43,19 @@ Full method, criteria and change log: vv/phase0/README.md. Numbers: vv/phase0/re
    16^3   654 s    359 s    224 s    203 s    3.2x
    32^3   5239 s   2956 s   1689 s   1510 s   3.5x
    Full run 16x16x32 to 98% with regridding (3 jobs x 2 ranks at once): 3 h 37 min.
-   Staged 16^3 to 70% on 6 ranks: pending.
+   Staged 16^3 to 70% on 6 ranks (alone): 18 min. 32^3 on 6 ranks: ~2.3 h (extrapolated by window ratio).
+
+3b. FOLLOW-UP: ARE GRAINS LOST AT REGRIDDING THE CAUSE? (2026-12-05)  -> NO
+   scripts/regrid_grain_audit.py replays every regrid (mapping verified exact) and tracks grain IDs.
+                                         16x16x32 (8 pts/grain)   8x8x16 (1 pt/grain)
+   Grains surviving to 98% (of 1024)     767-834                  442-470
+   Beta-fibre change across one regrid   NMAD 0.009-0.027         0.008-0.058
+   Dropped-point component mix           = overall mix within ~1.5 pts (unbiased)
+   - Losses are unbiased (noise, not drift); no regrid weakens or shifts the beta fibre.
+   - 1 pt/grain loses >half its grains yet agrees with 8 pts/grain (T-5).
+   - The beta fibre already misses Liu at 40% (NMAD 0.43), BEFORE the first regrid.
+   Not tested: effect of resetting intragranular heterogeneity / elastic stress on later evolution.
+   Next suspect: starting texture.
 
 4. LESSONS FOR LATER PHASES
    - Fixed-grid spectral solvers fail past ~60% reduction in PSC; DAMASK's polarization solver then

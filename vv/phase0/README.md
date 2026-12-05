@@ -144,6 +144,36 @@ Window study (6 increments to 11.3% reduction, `spectral_polarization`, Δε = 0
 
 Time to 70%: the fixed-grid extrapolation is void, because the full run it used diverged after about
 65%. Measured with regridding (16×16×32, 3 runs at the same time, 2 ranks each): 40% in 66 min, and all
-8 stages to 98% in 3 h 37 min. A staged 16³ run to 70% on 6 ranks is in
-`~/runs/multiform/phase0/timing/rve16_staged70_np6`. It is still running; its first attempt stopped
-when the regrid gave 10 z-slabs for 6 ranks, now fixed in `regrid._cells_for`.
+8 stages to 98% in 3 h 37 min. A staged 16³ run to 70% on 6 ranks, alone on the machine, took
+1092 s = 18 min (stages: 614 + 367 + 111 s). For 32³ on 6 ranks, scaling by the window ratio
+(1510/203 = 7.4) gives about 2.3 h. This is an estimate, not measured. The first attempt of the
+16³ run stopped when the regrid gave 10 z-slabs for 6 ranks; `regrid._cells_for` now rounds cells_z
+to a multiple of the rank count.
+
+## Follow-up: do grains lost at regridding explain the weak texture? (2026-12-05)
+
+Requested after the results above. Method: `scripts/regrid_grain_audit.py` replays every regrid of
+the 8 Cube-RD runs from the stored results. The rebuilt mapping matches the orientations each next
+stage started from to 4×10⁻¹⁶. Grain IDs (Voronoi grains of stage 1) are carried through all 7 regrids.
+At each regrid it compares the component mix of the old points, the new points and the dropped points,
+and the β-fibre just before and just after the regrid. Both are the same instant of deformation, so any
+difference comes from the remapping alone. Data: [results/regrid_audit.csv](results/regrid_audit.csv).
+
+| | 16×16×32 (8 pts/grain) | 8×8×16 (1 pt/grain) |
+| --- | --- | --- |
+| Grains surviving to 98% (of 1024) | 767–834 | 442–470 |
+| Volume held by grains lost at one regrid | 0.2–5.5% (largest at the 5th regrid) | up to 25% (1st regrid) |
+| β-fibre change across one regrid (NMAD) | 0.009–0.027 | 0.008–0.058 |
+| β-fibre maximum before → after, 98% side | 11.61 → 11.69 | 14.00 → 14.01 |
+| Component mix of dropped points vs all points | within about 1.5 percentage points | within about 2 points, apart from the few points dropped late |
+
+Conclusion: **lost grains are not the cause.**
+- The loss is unbiased, so it adds noise but does not shift the texture.
+- No regrid weakens the β-fibre or moves its peak; the gap to Liu is about 30% weaker and peaked at Copper.
+- The coarse grid loses more than half its grains, yet it agrees with the fine grid (T-5).
+- The β-fibre already misses at 40% (NMAD 0.43), before the first regrid. The failed fixed-grid runs
+  gave the same value there, so the difference starts in stage 1.
+
+What this does not test: whether resetting intragranular heterogeneity and elastic stresses at a
+regrid changes how the texture evolves afterwards. That needs a controlled rerun (more sampling, or
+more frequent regrids). Next suspect: the starting texture.
