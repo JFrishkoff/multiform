@@ -31,8 +31,9 @@ p.add_argument('--material', default='al_aa1200_liu2010')
 p.add_argument('--reductions', type=float, nargs='+', default=[0.40, 0.63, 0.86, 0.95, 0.98])
 p.add_argument('--d-eps', type=float, default=0.01)
 p.add_argument('--f-out', type=int, default=5)
+p.add_argument('--solver', choices=['spectral_basic', 'spectral_polarization'], default='spectral_basic')
 a = p.parse_args()
 out = write_case(a.outdir, kind=a.kind, cells=a.cells, n_grains=a.grains, seed=a.seed, texture=a.texture,
                  texture_params=cube_rd_default() if a.texture == 'cube_rd' else None, material=a.material,
-                 reductions=a.reductions, d_eps=a.d_eps, f_out=a.f_out)
+                 reductions=a.reductions, d_eps=a.d_eps, f_out=a.f_out, solver=a.solver)
 print(out)
