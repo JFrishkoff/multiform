@@ -1,0 +1,39 @@
+FAIL T-1 fft8_cuberd beta vs cpfft_8192FP at 40%: NMAD <= 0.35 {'nmad': 0.433, 'dphi2_peak': 20.0}
+PASS T-2 fft8_cuberd Cube-RD vs cpfft_8192FP at 40%: mean |df| <= 1.5 {'mad': 0.35}
+PASS T-1 fft8_cuberd beta vs cpfft_8192FP at 63%: NMAD <= 0.35 {'nmad': 0.187, 'dphi2_peak': 20.0}
+PASS T-2 fft8_cuberd Cube-RD vs cpfft_8192FP at 63%: mean |df| <= 1.5 {'mad': 0.59}
+FAIL T-1 fft8_cuberd beta vs cpfft_8192FP at 86%: NMAD <= 0.25, peak phi2 within 10 deg {'nmad': 0.271, 'dphi2_peak': 30.0}
+PASS T-2 fft8_cuberd Cube-RD vs cpfft_8192FP at 86%: mean |df| <= 1.5 {'mad': 0.87}
+FAIL T-1 fft8_cuberd beta vs cpfft_8192FP at 95%: NMAD <= 0.25, peak phi2 within 10 deg {'nmad': 0.331, 'dphi2_peak': 25.0}
+PASS T-2 fft8_cuberd Cube-RD vs cpfft_8192FP at 95%: mean |df| <= 1.5 {'mad': 0.39}
+FAIL T-1 fft8_cuberd beta vs cpfft_8192FP at 98%: NMAD <= 0.25, peak phi2 within 10 deg {'nmad': 0.357, 'dphi2_peak': 15.0}
+PASS T-2 fft8_cuberd Cube-RD vs cpfft_8192FP at 98%: mean |df| <= 1.5 {'mad': 0.45}
+FAIL T-1 fft1_cuberd beta vs cpfft_1024FP at 40%: NMAD <= 0.35 {'nmad': 0.372, 'dphi2_peak': 20.0}
+PASS T-2 fft1_cuberd Cube-RD vs cpfft_1024FP at 40%: mean |df| <= 1.5 {'mad': 0.34}
+PASS T-1 fft1_cuberd beta vs cpfft_1024FP at 63%: NMAD <= 0.35 {'nmad': 0.285, 'dphi2_peak': 20.0}
+PASS T-2 fft1_cuberd Cube-RD vs cpfft_1024FP at 63%: mean |df| <= 1.5 {'mad': 1.03}
+FAIL T-1 fft1_cuberd beta vs cpfft_1024FP at 86%: NMAD <= 0.25, peak phi2 within 10 deg {'nmad': 0.302, 'dphi2_peak': 30.0}
+FAIL T-2 fft1_cuberd Cube-RD vs cpfft_1024FP at 86%: mean |df| <= 1.5 {'mad': 1.76}
+FAIL T-1 fft1_cuberd beta vs cpfft_1024FP at 95%: NMAD <= 0.25, peak phi2 within 10 deg {'nmad': 0.341, 'dphi2_peak': 20.0}
+PASS T-2 fft1_cuberd Cube-RD vs cpfft_1024FP at 95%: mean |df| <= 1.5 {'mad': 0.85}
+FAIL T-1 fft1_cuberd beta vs cpfft_1024FP at 98%: NMAD <= 0.25, peak phi2 within 10 deg {'nmad': 0.25, 'dphi2_peak': 15.0}
+PASS T-2 fft1_cuberd Cube-RD vs cpfft_1024FP at 98%: mean |df| <= 1.5 {'mad': 0.17}
+FAIL T-3 fft8 beta vs AA1200 experiment at 86%: NMAD <= 0.30 {'nmad': 0.307}
+FAIL T-3 fft8 beta vs AA1200 experiment at 95%: NMAD <= 0.30 {'nmad': 0.385}
+FAIL T-3 fft8 beta vs AA1200 experiment at 98%: NMAD <= 0.30 {'nmad': 0.45}
+FAIL T-4 ranking at 95%: NMAD fft8 < Taylor; Taylor peak <= 50 deg, f(90)/fmax <= 0.30; fft8 f(90)/fmax >= 0.35 {'nmad_fft8': 0.385, 'nmad_taylor': 0.392, 'taylor_peak_phi2': 55.0, 'taylor_brass_ratio': 0.373, 'fft8_brass_ratio': 0.803}
+FAIL T-4 ranking at 98%: NMAD fft8 < Taylor; Taylor peak <= 50 deg, f(90)/fmax <= 0.30; fft8 f(90)/fmax >= 0.35 {'nmad_fft8': 0.45, 'nmad_taylor': 0.41, 'taylor_peak_phi2': 45.0, 'taylor_brass_ratio': 0.28, 'fft8_brass_ratio': 0.568}
+PASS T-5 resolution: fft1 vs fft8 beta at 86%: NMAD <= 0.15 {'nmad': 0.067}
+PASS T-5 resolution: fft1 vs fft8 beta at 95%: NMAD <= 0.15 {'nmad': 0.054}
+PASS T-5 resolution: fft1 vs fft8 beta at 98%: NMAD <= 0.15 {'nmad': 0.14}
+PASS N-2 solver/increment: fft1 s1 polar d_eps 0.02 vs basic 0.01 at 86%: NMAD <= 0.10 {'nmad': 0.036}
+PASS N-2 solver/increment: fft1 s1 polar d_eps 0.02 vs basic 0.01 at 95%: NMAD <= 0.10 {'nmad': 0.023}
+PASS N-2 solver/increment: fft1 s1 polar d_eps 0.02 vs basic 0.01 at 98%: NMAD <= 0.10 {'nmad': 0.069}
+PASS T-6 random start at 95%: Cu+S+Brass >= 40%, Cube <= random share {'Cu+S+Brass': 0.718, 'Cube': 0.0024, 'Cube_random': np.float64(0.0228)}
+FAIL N-1 fft1_cuberd: all seeds reach 98%, thickness exact, det F ~ 1 {'complete': True, 'thickness_err_max': 3.1086244689504383e-15, 'detF_err_max': 0.015182750166425452}
+FAIL N-1 fft1_cuberdpolar: all seeds reach 98%, thickness exact, det F ~ 1 {'complete': True, 'thickness_err_max': 2.886579864025407e-15, 'detF_err_max': 0.01311997180904223}
+FAIL N-1 fft1_random: all seeds reach 98%, thickness exact, det F ~ 1 {'complete': True, 'thickness_err_max': 2.886579864025407e-15, 'detF_err_max': 0.019685464413158882}
+FAIL N-1 fft8_cuberd: all seeds reach 98%, thickness exact, det F ~ 1 {'complete': True, 'thickness_err_max': 5.551115123125783e-15, 'detF_err_max': 0.01310118389784165}
+PASS N-1 taylor_cuberd: all seeds reach 98%, thickness exact, det F ~ 1 {'complete': True, 'thickness_err_max': 7.083222897108499e-14, 'detF_err_max': 0.0017236074071277363}
+SOME CHECKS FAIL
+figures written to /home/jfris/runs/multiform/frozen2/vv/phase0/results

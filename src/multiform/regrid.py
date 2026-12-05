@@ -51,11 +51,18 @@ def stage_plan(targets, stage_reduction: float = 0.40):
     return plan
 
 
-def _cells_for(size, n_points: int, even: bool = True):
-    """Cell counts proportional to the box edges (near-cubic voxels) with about n_points in total."""
+def _cells_for(size, n_points: int, even: bool = True, ranks: int = 1):
+    """Cell counts proportional to the box edges (near-cubic voxels) with about n_points in total.
+
+    DAMASK distributes z slabs over MPI ranks in equal blocks and stops with "Cannot distribute MPI
+    processes" if a rank would get none (e.g. 10 slabs on 6 ranks), so cells_z is rounded up to a
+    multiple of the rank count.
+    """
     size = np.asarray(size, float)
     h = (np.prod(size) / n_points) ** (1.0 / 3.0)
     c = np.maximum(2, np.round(size / h / (2 if even else 1)).astype(int) * (2 if even else 1))
+    if ranks > 1:
+        c[2] = int(np.ceil(c[2] / ranks) * ranks)
     return c
 
 
@@ -81,7 +88,7 @@ def check_state(state, detF_tol: float = 5e-3) -> dict:
 
 
 def write_next_stage(state, outdir, *, material: str, local_targets, d_eps: float, f_out: int,
-                     solver: str, n_points: int | None = None, xi_bins: int = 16) -> dict:
+                     solver: str, n_points: int | None = None, xi_bins: int = 16, ranks: int = 1) -> dict:
     """Regrid a stage end state and write the next stage's DAMASK inputs into outdir."""
     import damask
     out = Path(outdir)
@@ -90,7 +97,7 @@ def write_next_stage(state, outdir, *, material: str, local_targets, d_eps: floa
     n = int(np.prod(cells_a)) if n_points is None else n_points
     F_field = state['F'].reshape(tuple(cells_a) + (3, 3), order='F')
     F_bar = state['F'].mean(axis=0)
-    cells_b = _cells_for(size_a * np.abs(np.diag(F_bar)), n)
+    cells_b = _cells_for(size_a * np.abs(np.diag(F_bar)), n, ranks=ranks)
     idx, size_b = damask.grid_filters.regrid(size_a, F_field, cells_b, return_size=True)
     src = np.asarray(idx).flatten(order='F')                     # flat cell-order index into grid A
 

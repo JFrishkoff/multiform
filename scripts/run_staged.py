@@ -53,7 +53,8 @@ def main():
                            f_out=case['f_out'], solver=case['solver'])
             else:
                 write_next_stage(state, d, material=case['material'], local_targets=st['local_targets'],
-                                 d_eps=case['d_eps'], f_out=case['f_out'], solver=case['solver'])
+                                 d_eps=case['d_eps'], f_out=case['f_out'], solver=case['solver'],
+                                 ranks=a.ranks)
             rc = subprocess.call(['bash', str(REPO / 'scripts' / 'run_damask.sh'), str(d), str(a.ranks)])
             if rc != 0:
                 log['checks'].append({'stage': k, 'rc': rc, 'ok': False})

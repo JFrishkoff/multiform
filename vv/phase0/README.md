@@ -93,10 +93,57 @@ reductions), the unknown grain arrangement and starting texture, ODF estimator d
 elastic versus rigid formulation. The experimental band is wider (30%) because the measured ODF also
 carries sample and measurement effects. T-4 and T-6 test the qualitative facts every textbook states.
 
-### Results
+### Results (regridded runs, 2026-12-05)
 
-(filled in from `scripts/phase0_compare.py` once the runs finish)
+Runs: `~/runs/multiform/phase0/texture_regrid` (8 stages of 40% reduction each; every stage end passed its
+finite-field and |det F̄ − 1| ≤ 5×10⁻³ check). Taylor runs from the first set, unchanged.
+Numbers: [results/summary.json](results/summary.json), [results/fibres.csv](results/fibres.csv),
+[results/compare.log](results/compare.log). Figures: [β-fibre](results/beta_fibre.png),
+[Cube-RD fibre](results/cube_rd_fibre.png), [components](results/component_fractions.png),
+[stress-strain](results/stress_strain.png).
+
+![beta fibre](results/beta_fibre.png)
+
+| ID | Verdict | Values |
+| --- | --- | --- |
+| T-1 code to code, β-fibre | **fail** | fft8 NMAD 0.43 / 0.19 / 0.27 / 0.33 / 0.36 at 40 / 63 / 86 / 95 / 98% (limits 0.35, 0.35, 0.25, 0.25, 0.25); peak φ2 off by 15–30°. fft1: 0.37 / 0.29 / 0.30 / 0.34 / 0.25 |
+| T-2 code to code, Cube-RD fibre | pass except fft1 at 86% | fft8 mean \|Δf\| 0.35–0.87; fft1 0.17–1.03, and 1.76 at 86% |
+| T-3 model to experiment | **fail** | fft8 NMAD 0.31 / 0.39 / 0.45 at 86 / 95 / 98% (limit 0.30) |
+| T-4 full field beats Taylor | **fail** | NMAD vs experiment, fft8 vs Taylor: 0.385 vs 0.392 at 95%, 0.45 vs 0.41 at 98%. Taylor peak at φ2 = 55° at 95% (limit ≤ 50°), Brass ratio 0.37 (limit ≤ 0.30); it passes both at 98% |
+| T-5 resolution insensitivity | pass | fft1 vs fft8 NMAD 0.067 / 0.054 / 0.14 at 86 / 95 / 98% |
+| T-6 rolling texture from random start | pass | Cu + S + Brass 72%, Cube 0.24% (random share 2.3%) |
+| N-1 numerics | pass as intended; **fails as computed** for the regridded runs | All runs reach 98% and thickness is exact (error < 10⁻¹⁴). Per stage, \|det F̄ − 1\| = 0.0015–0.002 (pass). The analysis multiplies the stage determinants, which gives 0.013–0.020. That product also accumulates the elastic volume change of every stage, and the regrid releases that change, so it overstates the error. The criterion is left as written and the reading is recorded here |
+| N-2 solver and increment | pass | NMAD 0.036 / 0.023 / 0.069 at 86 / 95 / 98% |
+
+What the comparison shows:
+- The full-field texture develops the right components. It matches Liu's at 63% and is insensitive
+  to resolution and to the solver, as Liu found. From a random start it gives the textbook β-fibre.
+- At 86–98% it is weaker than Liu's CPFFT and the experiment (maximum about 13.6 against about 20 m.r.d.
+  at 98%). It also peaks at Copper (φ2 = 45°) and not near S (φ2 ≈ 60–65°), so it is closer in shape
+  to a weakened Taylor texture than to Liu's full-field result.
+- Our Taylor reference reproduces the Li/Liu Taylor curve qualitatively: Copper peak, low Brass,
+  about 35 m.r.d. at 98%.
+
+Candidate causes, not yet tested: the starting texture (our 0% β-skeleton reads 3–4.5 m.r.d. against
+Liu's 1.9); regrid sampling (about a quarter of points are not resampled at each of 7 regrids); dropping
+elastic stresses at each regrid; the assumed ξ0; the elastic against rigid-viscoplastic formulation; and
+kernel against series ODF (affects peak heights).
+
+Verdict for the texture item of G0: **not reproduced within the pre-registered tolerances** at high
+reductions. The qualitative checks (T-5, T-6, N-2) pass.
 
 ## Timing
 
-(filled in from `scripts/timing_study.sh`)
+Window study (6 increments to 11.3% reduction, `spectral_polarization`, Δε = 0.02, random texture,
+32 points per grain, one job at a time). Data: `~/runs/multiform/phase0/timing/timing.json`.
+
+| Grid | 1 rank | 2 ranks | 4 ranks | 6 ranks | speed-up 6 vs 1 |
+| --- | --- | --- | --- | --- | --- |
+| 16³ | 654 s | 359 s | 224 s | 203 s | 3.2× |
+| 32³ | 5239 s | 2956 s | 1689 s | 1510 s | 3.5× |
+
+Time to 70%: the fixed-grid extrapolation is void, because the full run it used diverged after about
+65%. Measured with regridding (16×16×32, 3 runs at the same time, 2 ranks each): 40% in 66 min, and all
+8 stages to 98% in 3 h 37 min. A staged 16³ run to 70% on 6 ranks is in
+`~/runs/multiform/phase0/timing/rve16_staged70_np6`. It is still running; its first attempt stopped
+when the regrid gave 10 z-slabs for 6 ranks, now fixed in `regrid._cells_for`.
