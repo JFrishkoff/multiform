@@ -177,3 +177,24 @@ Conclusion: **lost grains are not the cause.**
 What this does not test: whether resetting intragranular heterogeneity and elastic stresses at a
 regrid changes how the texture evolves afterwards. That needs a controlled rerun (more sampling, or
 more frequent regrids). Next suspect: the starting texture.
+
+## Follow-up: does the starting texture explain the gap? (2026-12-13)
+
+Requested after the results above; the pass criteria are unchanged. The original start was fitted
+to Liu's 0% Cube-RD fibre only, and its 0% β-fibre is about 2.5 times too strong (NMAD 1.02).
+`scripts/fit_initial_texture_joint.py` refits the same five-parameter model (cube + Cube-RD fibre +
+random, now with Φ_max free) to both 0% curves of cpfft_8192FP (Figs. 5c and 6c, digitized by eye).
+Result: [materials/texture_cube_rd_liu2010_joint.json](../../materials/texture_cube_rd_liu2010_joint.json).
+Stage 1 (0 → 40%, before any regrid) of the three 16×16×32 seeds was rerun with the new start
+(`scripts/phase0_start_texture_test.sh`); same seeds, solver and increments. Comparison:
+`scripts/compare_start_texture.py`, data in [results/start_texture_test.json](results/start_texture_test.json).
+
+| Mean of 3 seeds | β NMAD 0% | β NMAD 40% | Cube-RD mean abs. diff. 40% | β max 40% (Liu 5.2) | β peak φ2 40% (Liu 90°) |
+| --- | --- | --- | --- | --- | --- |
+| Original start | 1.02 | 0.43 | 0.35 | 6.9 | 70° |
+| Joint refit | 0.45 | 0.24 | 0.93 | 5.3 | 70° |
+
+Conclusion: the start explains about half of the 40% β gap. With the refit, T-1 at 40% passes
+(0.24 ≤ 0.35) and T-2 at 40% still passes. The β peak stays at φ2 = 70° instead of 90°, so the
+peak position is not a start-texture effect. Whether the refit also closes the gap at 86–98% needs
+the full 8-stage run with the new start (about 3.6 h).
