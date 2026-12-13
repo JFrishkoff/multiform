@@ -51,7 +51,8 @@ def load_material_card(name: str) -> dict:
         return yaml.safe_load(fh)
 
 
-def psc_loadcase(reductions, d_eps: float = 0.01, rate: float = 1.0e-3, f_out: int = 5) -> dict:
+def psc_loadcase(reductions, d_eps: float = 0.01, rate: float = 1.0e-3, f_out: int = 5,
+                 solver: str = 'spectral_basic') -> dict:
     """Plane-strain compression (x = RD free, y = TD fixed, z = ND compressed), no shear, no spin.
 
     One load step per target thickness reduction so that the last increment of each step lands
@@ -78,7 +79,7 @@ def psc_loadcase(reductions, d_eps: float = 0.01, rate: float = 1.0e-3, f_out: i
             'f_out': f_out,
         })
         eps_prev = eps
-    return {'solver': {'mechanical': 'spectral_basic'}, 'loadstep': steps}
+    return {'solver': {'mechanical': solver}, 'loadstep': steps}
 
 
 def numerics(N_iter_max: int = 250, N_cutback_max: int = 6) -> dict:
@@ -88,7 +89,7 @@ def numerics(N_iter_max: int = 250, N_cutback_max: int = 6) -> dict:
 
 def write_case(outdir, *, kind: str, cells=(8, 8, 16), n_grains=1024, seed=0, texture='random',
                texture_params=None, material='al_aa1200_liu2010', reductions=(0.40, 0.63, 0.86, 0.95, 0.98),
-               d_eps=0.01, f_out=5, size_per_cell=1.0e-6) -> Path:
+               d_eps=0.01, f_out=5, size_per_cell=1.0e-6, solver='spectral_basic') -> Path:
     """Write geom.vti, material.yaml, load.yaml, numerics.yaml and case.json into outdir.
 
     kind = 'fft'    : periodic Voronoi polycrystal, one grain per seed, single-crystal points
@@ -132,12 +133,12 @@ def write_case(outdir, *, kind: str, cells=(8, 8, 16), n_grains=1024, seed=0, te
     grid.save(out / 'geom.vti')
     cfg.save(out / 'material.yaml')
     with open(out / 'load.yaml', 'w') as fh:
-        yaml.safe_dump(psc_loadcase(reductions, d_eps=d_eps, f_out=f_out), fh, sort_keys=False)
+        yaml.safe_dump(psc_loadcase(reductions, d_eps=d_eps, f_out=f_out, solver=solver), fh, sort_keys=False)
     with open(out / 'numerics.yaml', 'w') as fh:
         yaml.safe_dump(numerics(), fh, sort_keys=False)
     case = dict(kind=kind, cells=[int(c) for c in grid.cells], n_grains=int(n_grains), seed=int(seed),
                 texture=texture, texture_params=texture_params, material=material,
-                reductions=list(map(float, reductions)), d_eps=d_eps, f_out=f_out)
+                reductions=list(map(float, reductions)), d_eps=d_eps, f_out=f_out, solver=solver)
     with open(out / 'case.json', 'w') as fh:
         json.dump(case, fh, indent=2)
     np.save(out / 'initial_orientations.npy', g)

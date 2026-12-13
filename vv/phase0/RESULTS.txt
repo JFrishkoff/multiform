@@ -1,0 +1,64 @@
+PHASE 0 RESULTS (multiform), 2026-12-05
+========================================
+Full method, criteria and change log: vv/phase0/README.md. Numbers: vv/phase0/results/summary.json.
+
+1. TOOLCHAIN REGRESSION (gate item): PASS
+   MOOSE framework      5727 passed, 564 skipped, 0 failed
+   MOOSE solid_mech     1965 passed, 126 skipped, 0 failed
+   DAMASK Fortran unit  26/26
+   python-damask        2506 passed, 8 skipped
+   DAMASK grid integr.  60 passed
+   CI (GitHub): unit tests + 8^3 DAMASK smoke test, green. Smoke test is bitwise reproducible.
+
+2. TEXTURE BENCHMARK: plane-strain compression of AA1200 to 98%, vs Liu et al. (2010) MSMSE 18 085005
+   Reference curves digitized by eye from Liu Figs. 4-6 (+/-0.5 m.r.d.).
+   Runs: 16x16x32 (8 pts/grain) x 3 seeds, 8x8x16 (1 pt/grain) x 5 seeds, Taylor x 3, solver check,
+   random start. Full-field runs regridded every 40% reduction (8 stages); the first, fixed-grid
+   attempt failed numerically past ~60% and is void (see README change log).
+
+   ID   Check                                   Verdict  Values
+   T-1  beta fibre vs Liu CPFFT                 FAIL     fft8 NMAD 0.43/0.19/0.27/0.33/0.36 at 40/63/86/95/98%
+                                                         (limits 0.35/0.35/0.25/0.25/0.25); peak phi2 off 15-30 deg
+   T-2  Cube-RD fibre vs Liu                    PASS*    fft8 0.35-0.87 m.r.d.; fft1 fails only at 86% (1.76 > 1.5)
+   T-3  beta fibre vs AA1200 experiment         FAIL     fft8 NMAD 0.31/0.39/0.45 at 86/95/98% (limit 0.30)
+   T-4  full field beats Taylor vs experiment   FAIL     0.385 vs 0.392 (95%), 0.45 vs 0.41 (98%)
+   T-5  resolution insensitivity (fft1 vs fft8) PASS     NMAD 0.067/0.054/0.14 (limit 0.15)
+   T-6  textbook texture from random start      PASS     Cu+S+Brass 72%, Cube 0.24%
+   N-1  numerics (98% reached, thickness, detF) PASS as intended / FAIL as computed:
+                                                         thickness exact (<1e-14), per-stage |detF-1| 0.0015-0.002;
+                                                         product of 8 stage detFs 0.013-0.020 (limit 0.005)
+   N-2  solver and increment size              PASS     NMAD 0.036/0.023/0.069 (limit 0.10)
+
+   Summary: the right components form, results do not depend on resolution or solver, and the
+   random-start texture is textbook. At 86-98% our full-field texture is ~30% weaker than Liu's CPFFT
+   and the experiment (max ~13.6 vs ~20 m.r.d. at 98%) and peaks at Copper instead of near S.
+   Verdict: NOT REPRODUCED within the pre-registered tolerances at high reductions.
+
+   Candidate causes (untested): starting texture (our 0% beta skeleton 3-4.5 vs Liu 1.9 m.r.d.),
+   grains lost at regridding (~26% of points not resampled per regrid), elastic stresses dropped at
+   each regrid, assumed xi0 = 30 MPa, elastic vs rigid-viscoplastic formulation, kernel vs series ODF.
+
+3. TIMING (window of 6 increments, spectral_polarization, one job at a time)
+   Grid   1 rank   2 ranks  4 ranks  6 ranks  speed-up 6 vs 1
+   16^3   654 s    359 s    224 s    203 s    3.2x
+   32^3   5239 s   2956 s   1689 s   1510 s   3.5x
+   Full run 16x16x32 to 98% with regridding (3 jobs x 2 ranks at once): 3 h 37 min.
+   Staged 16^3 to 70% on 6 ranks (alone): 18 min. 32^3 on 6 ranks: ~2.3 h (extrapolated by window ratio).
+
+3b. FOLLOW-UP: ARE GRAINS LOST AT REGRIDDING THE CAUSE? (2026-12-05)  -> NO
+   scripts/regrid_grain_audit.py replays every regrid (mapping verified exact) and tracks grain IDs.
+                                         16x16x32 (8 pts/grain)   8x8x16 (1 pt/grain)
+   Grains surviving to 98% (of 1024)     767-834                  442-470
+   Beta-fibre change across one regrid   NMAD 0.009-0.027         0.008-0.058
+   Dropped-point component mix           = overall mix within ~1.5 pts (unbiased)
+   - Losses are unbiased (noise, not drift); no regrid weakens or shifts the beta fibre.
+   - 1 pt/grain loses >half its grains yet agrees with 8 pts/grain (T-5).
+   - The beta fibre already misses Liu at 40% (NMAD 0.43), BEFORE the first regrid.
+   Not tested: effect of resetting intragranular heterogeneity / elastic stress on later evolution.
+   Next suspect: starting texture.
+
+4. LESSONS FOR LATER PHASES
+   - Fixed-grid spectral solvers fail past ~60% reduction in PSC; DAMASK's polarization solver then
+     silently accepts NaN states. Use staged regridding and check every stage end.
+   - Do not bind MPI ranks to cores when several jobs run at once (all jobs pin to cores 0-1).
+   - Detach long runs with setsid nohup inside WSL; keep the laptop awake.

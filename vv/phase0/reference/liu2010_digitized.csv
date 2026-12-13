@@ -1,0 +1,43 @@
+# Digitized BY EYE from figure renderings of Liu, Raabe, Roters, Eisenlohr, Lebensohn (2010)
+# Modelling Simul. Mater. Sci. Eng. 18 085005, doi:10.1088/0965-0393/18/8/085005.
+# Reading uncertainty about +-0.5 m.r.d. (figure resolution and marker size). Not author-supplied data.
+# fibre: beta = beta-fibre skeleton f(g) vs phi2 (deg); cubeRD = f(g) at phi1 = phi2 = 0 vs Phi (deg).
+# Fig 4a = experiment, AA1200 cold rolled (after Li, Van Houtte, Kalidindi 2004, MSMSE 12 845).
+# Fig 4b = Taylor full-constraints (after Li et al. 2004). Fig 5b/6b = CPFFT 1024 Fourier points (1 per grain).
+# Fig 5c/6c = CPFFT 8192 Fourier points (8 per grain, 16x16x32). ODFs: harmonics with 7 deg Gaussian smoothing.
+source,figure,fibre,reduction,a45,a50,a55,a60,a65,a70,a75,a80,a85,a90
+experiment_AA1200,4a,beta,0.40,6.8,7.0,7.0,6.6,6.2,5.8,5.1,4.6,4.2,4.2
+experiment_AA1200,4a,beta,0.63,7.8,8.0,7.7,7.0,6.2,5.2,4.4,3.6,3.5,3.4
+experiment_AA1200,4a,beta,0.86,11.6,11.7,12.0,11.9,11.6,10.9,9.7,8.3,7.0,6.3
+experiment_AA1200,4a,beta,0.95,18.0,17.8,17.6,17.5,16.9,15.5,13.6,11.4,9.4,7.8
+experiment_AA1200,4a,beta,0.98,20.9,20.8,21.1,21.8,22.4,21.6,19.2,16.0,13.1,11.1
+taylor_Li2004,4b,beta,0.40,8.6,8.9,8.7,8.3,7.4,6.4,5.4,4.5,3.4,2.4
+taylor_Li2004,4b,beta,0.63,15.7,15.4,14.9,13.8,12.2,10.3,8.2,6.4,4.7,2.9
+taylor_Li2004,4b,beta,0.86,24.1,23.6,22.0,20.0,17.3,14.5,11.0,8.2,5.7,3.9
+taylor_Li2004,4b,beta,0.95,27.3,26.4,23.4,19.3,15.7,10.7,8.0,5.0,3.5,2.5
+taylor_Li2004,4b,beta,0.98,33.8,32.0,27.6,21.8,15.8,10.6,7.1,4.4,2.8,1.6
+cpfft_1024FP,5b,beta,0.00,1.1,1.6,1.9,1.9,1.9,1.9,1.9,1.8,1.8,1.9
+cpfft_1024FP,5b,beta,0.40,3.7,4.3,4.5,4.4,4.1,3.6,3.1,3.8,4.9,5.7
+cpfft_1024FP,5b,beta,0.63,5.2,5.9,6.4,6.5,6.3,5.8,5.7,6.7,8.0,8.6
+cpfft_1024FP,5b,beta,0.86,9.5,9.5,9.9,10.5,11.0,11.4,11.5,11.3,10.3,9.5
+cpfft_1024FP,5b,beta,0.95,13.3,13.5,14.3,15.3,16.1,16.0,15.0,12.6,10.3,9.0
+cpfft_1024FP,5b,beta,0.98,18.1,18.2,18.5,19.0,18.9,17.7,15.2,12.0,9.0,8.0
+cpfft_8192FP,5c,beta,0.00,1.0,1.5,1.9,1.9,1.9,1.9,1.9,1.8,1.8,1.9
+cpfft_8192FP,5c,beta,0.40,3.2,3.8,3.9,3.9,3.8,3.6,3.3,3.6,4.5,5.2
+cpfft_8192FP,5c,beta,0.63,4.5,5.0,5.4,5.6,5.6,5.5,5.4,6.1,6.9,7.4
+cpfft_8192FP,5c,beta,0.86,8.4,8.7,9.3,9.9,10.4,10.8,11.1,11.0,10.8,10.0
+cpfft_8192FP,5c,beta,0.95,13.2,13.2,13.9,14.9,15.6,15.7,14.9,13.0,10.9,10.0
+cpfft_8192FP,5c,beta,0.98,18.4,18.7,19.3,19.9,19.8,18.5,16.0,12.6,9.2,7.5
+source,figure,fibre,reduction,a0,a5,a10,a15,a20,a25,a30,a35,a40,a45
+cpfft_1024FP,6b,cubeRD,0.00,17.0,16.0,13.0,8.9,5.9,4.5,4.4,4.4,4.4,4.4
+cpfft_1024FP,6b,cubeRD,0.40,11.4,11.4,11.3,10.5,9.2,7.7,6.6,5.8,5.8,5.7
+cpfft_1024FP,6b,cubeRD,0.63,6.4,6.8,7.6,8.3,8.6,8.8,8.4,7.3,5.9,5.4
+cpfft_1024FP,6b,cubeRD,0.86,2.2,2.2,2.5,3.3,4.3,5.5,6.6,7.3,7.4,7.4
+cpfft_1024FP,6b,cubeRD,0.95,0.4,0.5,0.8,0.7,0.8,1.6,2.9,4.5,5.6,6.3
+cpfft_1024FP,6b,cubeRD,0.98,0.0,0.2,0.3,0.2,0.1,0.3,0.8,1.8,3.2,3.9
+cpfft_8192FP,6c,cubeRD,0.00,17.0,16.0,13.0,9.0,5.9,4.5,4.4,4.4,4.4,4.4
+cpfft_8192FP,6c,cubeRD,0.40,10.7,10.8,10.8,10.5,9.2,7.3,5.9,5.5,5.8,6.1
+cpfft_8192FP,6c,cubeRD,0.63,5.6,5.8,6.4,7.3,8.3,8.8,8.3,7.0,6.3,6.1
+cpfft_8192FP,6c,cubeRD,0.86,1.8,2.0,2.5,3.0,3.5,4.4,5.4,6.6,7.1,7.0
+cpfft_8192FP,6c,cubeRD,0.95,0.0,0.3,0.6,0.8,1.1,1.6,2.6,3.8,5.6,6.3
+cpfft_8192FP,6c,cubeRD,0.98,0.0,0.0,0.2,0.2,0.1,0.5,1.0,1.6,2.7,3.5

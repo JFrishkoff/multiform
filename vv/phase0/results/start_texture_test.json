@@ -1,0 +1,70 @@
+{
+ "original start 0%": {
+  "n_seeds": 3,
+  "nmad_beta": 1.019,
+  "mad_cubeRD": 0.32,
+  "beta_max": 4.84,
+  "beta_max_liu": 1.9,
+  "peak_phi2": 65.0,
+  "peak_phi2_liu": 55.0,
+  "fractions": {
+   "Cube": 0.284,
+   "Goss": 0.061,
+   "Brass": 0.017,
+   "S": 0.035,
+   "Copper": 0.015,
+   "other": 0.588
+  }
+ },
+ "original start 40%": {
+  "n_seeds": 3,
+  "nmad_beta": 0.433,
+  "mad_cubeRD": 0.35,
+  "beta_max": 6.91,
+  "beta_max_liu": 5.2,
+  "peak_phi2": 70.0,
+  "peak_phi2_liu": 90.0,
+  "fractions": {
+   "Cube": 0.168,
+   "Goss": 0.095,
+   "Brass": 0.052,
+   "S": 0.099,
+   "Copper": 0.051,
+   "other": 0.535
+  }
+ },
+ "joint refit 0%": {
+  "n_seeds": 3,
+  "nmad_beta": 0.45,
+  "mad_cubeRD": 1.07,
+  "beta_max": 3.08,
+  "beta_max_liu": 1.9,
+  "peak_phi2": 65.0,
+  "peak_phi2_liu": 55.0,
+  "fractions": {
+   "Cube": 0.26,
+   "Goss": 0.076,
+   "Brass": 0.025,
+   "S": 0.043,
+   "Copper": 0.021,
+   "other": 0.574
+  }
+ },
+ "joint refit 40%": {
+  "n_seeds": 3,
+  "nmad_beta": 0.235,
+  "mad_cubeRD": 0.93,
+  "beta_max": 5.3,
+  "beta_max_liu": 5.2,
+  "peak_phi2": 70.0,
+  "peak_phi2_liu": 90.0,
+  "fractions": {
+   "Cube": 0.162,
+   "Goss": 0.102,
+   "Brass": 0.063,
+   "S": 0.109,
+   "Copper": 0.074,
+   "other": 0.49
+  }
+ }
+}

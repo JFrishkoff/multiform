@@ -13,7 +13,7 @@ export OMP_NUM_THREADS=1 PYTHONPATH="$REPO/src${PYTHONPATH:+:$PYTHONPATH}"
 ulimit -s unlimited
 cd "$CASE"
 CMD=(DAMASK_grid -g geom.vti -l load.yaml -m material.yaml -n numerics.yaml)
-if [ "$NP" -gt 1 ]; then CMD=(mpirun -np "$NP" --bind-to core "$@" "${CMD[@]}"); fi
+if [ "$NP" -gt 1 ]; then CMD=(mpirun -np "$NP" --bind-to none "$@" "${CMD[@]}"); fi
 python -m multiform.manifest start "$CASE" -- "${CMD[@]}"
 "${CMD[@]}" > damask.log 2>&1
 rc=$?
