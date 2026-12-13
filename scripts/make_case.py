@@ -32,8 +32,13 @@ p.add_argument('--reductions', type=float, nargs='+', default=[0.40, 0.63, 0.86,
 p.add_argument('--d-eps', type=float, default=0.01)
 p.add_argument('--f-out', type=int, default=5)
 p.add_argument('--solver', choices=['spectral_basic', 'spectral_polarization'], default='spectral_basic')
+p.add_argument('--texture-params', help='JSON file with a "params" entry for --texture cube_rd '
+                                        '(default materials/texture_cube_rd_liu2010.json)')
 a = p.parse_args()
+tp = None
+if a.texture == 'cube_rd':
+    tp = json.loads(Path(a.texture_params).read_text())['params'] if a.texture_params else cube_rd_default()
 out = write_case(a.outdir, kind=a.kind, cells=a.cells, n_grains=a.grains, seed=a.seed, texture=a.texture,
-                 texture_params=cube_rd_default() if a.texture == 'cube_rd' else None, material=a.material,
+                 texture_params=tp, material=a.material,
                  reductions=a.reductions, d_eps=a.d_eps, f_out=a.f_out, solver=a.solver)
 print(out)
