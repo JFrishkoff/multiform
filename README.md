@@ -27,6 +27,7 @@ manifest, and pass/fail criteria that were written down before the result was lo
 | `tests/` | pytest; `-m solver` runs a tiny DAMASK job and needs `DAMASK_grid` on PATH |
 | `vv/phaseN/` | V&V evidence per roadmap phase |
 | `env/` | Conda environment specs, lock files, install notes |
+| `docs/` | Working guides, e.g. [the Gemini + Claude workflow](docs/ai-workflow.md) and its templates |
 
 ## Quick start (WSL2 Ubuntu 24.04)
 

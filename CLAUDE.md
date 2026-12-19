@@ -35,6 +35,8 @@ DAMASK grid-solver crystal-plasticity RVEs. Hobby project held to R&D-grade V&V:
 - `vv/phaseN/` V&V evidence per roadmap phase: README (method, criteria, verdict), results, figures,
   digitized reference data with provenance
 - `env/` environment specs, lock files, install notes
+- `docs/` guides; `docs/ai-workflow.md` is how Gemini and Claude split and cross-check work here,
+  with templates (spec, parameter provenance, model log, review request) in `docs/templates/`
 
 ## Working rules
 - Pass/fail criteria are written down before a result is looked at; if one is changed afterwards,
